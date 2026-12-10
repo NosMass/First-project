@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10100f" />
+  <meta name="description" content="Samson's first project — a small beginning with big energy." />
+  <title>Samson's 1st Project</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      color-scheme: dark;
+      --ink: #f5f2e9;
+      --muted: #a7a49b;
+      --lime: #d5ff62;
+      --line: rgba(245, 242, 233, .16);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: #10100f;
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .17;
+      z-index: 5;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    header {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 2;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; color: #10100f; background: var(--lime); font-size: 15px; }
+    .nav-note, .eyebrow, .label, .foot {
+      font-family: 'DM Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 10px;
+    }
+    .nav-note { color: var(--muted); }
+    .hero { min-height: 680px; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 30px; padding: 66px 0 80px; }
+    .eyebrow { color: var(--lime); display: flex; align-items: center; gap: 10px; margin: 0 0 24px; }
+    .eyebrow::before { content: ""; height: 1px; width: 24px; background: currentColor; }
+    h1 { margin: 0; max-width: 700px; font-size: clamp(58px, 8vw, 108px); line-height: .91; letter-spacing: -.095em; font-weight: 600; }
+    h1 span { color: var(--lime); font-family: Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.09em; }
+    .intro { color: var(--muted); max-width: 390px; margin: 30px 0 32px; line-height: 1.8; font-size: 14px; }
+    .actions { display: flex; align-items: center; gap: 22px; }
+    .button { display: inline-flex; align-items: center; gap: 22px; border-radius: 999px; padding: 15px 20px; background: var(--lime); color: #10100f; font-size: 12px; font-weight: 800; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-3px); background: #e1ff8c; }
+    .text-link { color: var(--muted); font-size: 12px; transition: color .2s ease; }
+    .text-link:hover { color: var(--ink); }
+    .visual { min-height: 460px; position: relative; display: grid; place-items: center; isolation: isolate; }
+    .orb { position: absolute; width: min(410px, 80vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #f3ffbf 0, #d5ff62 12%, #8cb32a 34%, #24320e 61%, #10100f 72%); filter: drop-shadow(0 10px 75px rgba(181, 226, 76, .14)); animation: float 7s ease-in-out infinite; }
+    .orb::before, .orb::after { content: ""; position: absolute; inset: 9%; border: 1px solid rgba(245, 242, 233, .22); border-radius: 50%; transform: rotate(-35deg) scaleY(.32); }
+    .orb::after { transform: rotate(45deg) scaleY(.48); border-color: rgba(245, 242, 233, .13); }
+    .orbit { position: absolute; width: 470px; max-width: 95%; aspect-ratio: 1; border: 1px solid rgba(245, 242, 233, .16); border-radius: 50%; transform: rotate(-23deg) scaleY(.48); }
+    .orbit::after { content: ""; position: absolute; width: 8px; height: 8px; background: var(--lime); border-radius: 50%; top: 10%; left: 15%; box-shadow: 0 0 20px var(--lime); }
+    .orbit.two { width: 520px; transform: rotate(56deg) scaleY(.35); border-style: dashed; opacity: .55; }
+    .orbit.two::after { top: auto; left: auto; right: 7%; bottom: 18%; width: 5px; height: 5px; background: var(--ink); box-shadow: 0 0 15px var(--ink); }
+    .sun-tag { position: absolute; right: 5%; top: 18%; width: 108px; height: 108px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; text-align: center; color: var(--muted); font: 9px/1.6 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .1em; transform: rotate(12deg); }
+    .sun-tag strong { color: var(--ink); font-size: 19px; font-family: 'Manrope', sans-serif; letter-spacing: -.07em; }
+    .caption { position: absolute; left: 2%; bottom: 8%; color: var(--muted); font: 10px 'DM Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .caption span { color: var(--lime); }
+    .details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 1fr; }
+    .detail { padding: 25px 28px 27px 0; }
+    .detail + .detail { border-left: 1px solid var(--line); padding-left: 28px; }
+    .label { color: var(--muted); margin-bottom: 10px; }
+    .value { font-size: 14px; font-weight: 700; letter-spacing: -.03em; }
+    footer { padding: 26px 0 34px; display: flex; justify-content: space-between; gap: 18px; color: var(--muted); }
+    .foot { font-size: 9px; }
+    .spark { color: var(--lime); }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-16px) rotate(-3deg); } }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 550px); }
+      header { height: 72px; }
+      .hero { grid-template-columns: 1fr; padding: 70px 0 38px; gap: 0; }
+      h1 { font-size: clamp(64px, 16vw, 100px); }
+      .visual { min-height: 390px; margin-top: 12px; }
+      .orb { width: min(320px, 72vw); }
+      .orbit { width: 360px; }
+      .orbit.two { width: 400px; }
+      .sun-tag { right: 2%; top: 7%; width: 88px; height: 88px; }
+      .caption { bottom: 4%; }
+      .details { grid-template-columns: 1fr; }
+      .detail, .detail + .detail { padding: 18px 0; border-left: 0; }
+      .detail + .detail { border-top: 1px solid var(--line); }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top" aria-label="Samson's first project home"><span class="brand-mark">S</span><span>SAMSON / 001</span></a>
+      <div class="nav-note">A little something to begin</div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="headline">
+        <div class="copy">
+          <p class="eyebrow">The beginning of something</p>
+          <h1 id="headline">Samson’s<br />first <span>project.</span></h1>
+          <p class="intro">Every big idea starts somewhere. This is a first step, a blank canvas, and an open invitation to make something brilliant.</p>
+          <div class="actions">
+            <a class="button" href="#about">Take a look <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#about">The story so far ↓</a>
+          </div>
+        </div>
+
+        <div class="visual" role="img" aria-label="A glowing green planet surrounded by delicate orbital rings">
+          <div class="orbit"></div>
+          <div class="orbit two"></div>
+          <div class="orb"></div>
+          <div class="sun-tag">Chapter<br /><strong>01</strong><br />In motion</div>
+          <div class="caption">Made with curiosity <span>✳</span> 2026</div>
+        </div>
+      </section>
+
+      <section class="details" id="about" aria-label="Project details">
+        <div class="detail"><div class="label">The maker</div><div class="value">Samson</div></div>
+        <div class="detail"><div class="label">The moment</div><div class="value">Where it all begins</div></div>
+        <div class="detail"><div class="label">The mindset</div><div class="value">Stay curious <span class="spark">✳</span></div></div>
+      </section>
+    </main>
+
+    <footer><div class="foot">A first project by Samson</div><div class="foot">Small start. <span class="spark">Big possibilities.</span></div></footer>
+  </div>
+</body>
+</html>
